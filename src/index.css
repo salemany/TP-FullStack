@@ -1,0 +1,39 @@
+:root {
+    /* Tipografia */
+    --font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* Colores de marca (WhatsApp) */
+    --color-primary: #25d366;
+    --color-primary-dark: #128c7e;
+    --color-primary-deep: #075e54;
+
+    /* Superficies y texto */
+    --color-bg: #f0f2f5;
+    --color-surface: #ffffff;
+    --color-text: #111b21;
+    --color-text-muted: #667781;
+    --color-border: #e9edef;
+    --color-hover: #f5f6f6;
+    --color-active: #f0f2f5;
+
+    /* Layout */
+    --sidebar-width: clamp(280px, 32vw, 420px);
+    --sidebar-header-height: 64px;
+    --transition-fast: 150ms ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+#root {
+    min-height: 100dvh;
+}
