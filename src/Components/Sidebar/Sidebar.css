@@ -127,6 +127,16 @@
     background-color: var(--color-active);
 }
 
+/* Contacto activo */
+.sidebar a[aria-current="page"] {
+    background-color: var(--color-active);
+    box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.sidebar a[aria-current="page"]:hover {
+    background-color: var(--color-active);
+}
+
 .sidebar a:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
@@ -167,5 +177,36 @@
     .sidebar {
         width: 100%;
         border-right: none;
+    }
+}
+
+/* Evita el zoom automatico de iOS al enfocar el buscador */
+@media (max-width: 480px) {
+    .sidebar__search-input {
+        font-size: 16px;
+    }
+}
+
+/* Pantallas muy angostas (320px) */
+@media (max-width: 360px) {
+    .sidebar__title {
+        padding: 0 12px;
+    }
+
+    .sidebar__search {
+        padding: 8px 12px;
+    }
+
+    .sidebar a {
+        column-gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .sidebar a h2 {
+        font-size: 0.9375rem;
+    }
+
+    .sidebar a p {
+        font-size: 0.8125rem;
     }
 }

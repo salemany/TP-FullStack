@@ -16,6 +16,12 @@
     --color-hover: #f5f6f6;
     --color-active: #f0f2f5;
 
+    /* Chat */
+    --color-chat-bg: #efeae2;
+    --color-bubble-out: #d9fdd3;
+    --color-check: #53bdeb;
+    --color-danger: #d93025;
+
     /* Layout */
     --sidebar-width: clamp(280px, 32vw, 420px);
     --sidebar-header-height: 64px;
@@ -29,7 +35,13 @@
     font-family: var(--font-family);
 }
 
+html {
+    height: 100%;
+}
+
 body {
+    min-height: 100%;
+    overflow-x: hidden;
     background-color: var(--color-bg);
     color: var(--color-text);
 }

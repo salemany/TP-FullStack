@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import { ContactContext } from '../../Context/ContactContext'
-import { Link } from 'react-router'
+import { NavLink } from 'react-router'
 
 /*
 Normaliza un texto para compararlo sin importar mayusculas ni acentos.
@@ -55,14 +55,18 @@ export default function ContactList({ filtroNombre = '' }) {
 
     //Por cada contacto vamos llenando la lista de tarjetas 
     for(const contact of contactosFiltrados){
-        let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
+        const ultimo_mensaje = contact.mensajes.length > 0
+            ? contact.mensajes[contact.mensajes.length - 1].contenido
+            : 'Sin mensajes'
+
         contactListJSX.push(
             //Usamos el id del contacto como clave unica de cada tarjeta (React pide esto)
-            <Link key={contact.id} to={'/contact/' + contact.id} >
+            //NavLink agrega aria-current="page" al contacto activo
+            <NavLink key={contact.id} to={'/contact/' + contact.id}>
                 <h2>{contact.nombre}</h2>
                 <p>{ultimo_mensaje}</p>
                 <div>{contact.ultima_conexion}</div>
-            </Link>
+            </NavLink>
         )
     }
     //Renderizamos

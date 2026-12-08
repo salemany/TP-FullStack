@@ -1,0 +1,39 @@
+/* Contenedor de dos paneles: sidebar + contenido */
+.app-shell {
+    display: flex;
+    width: 100%;
+    max-width: 2000px;
+    height: 100dvh;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow: 0 0 12px rgba(11, 20, 26, 0.08);
+}
+
+.app-shell__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--color-bg);
+}
+
+/*
+En mobile se muestra un solo panel:
+- sin chat abierto: sidebar
+- con chat abierto: conversacion
+*/
+@media (max-width: 768px) {
+    .app-shell__main {
+        display: none;
+    }
+
+    .app-shell--chat-open .sidebar {
+        display: none;
+    }
+
+    .app-shell--chat-open .app-shell__main {
+        display: flex;
+    }
+}
